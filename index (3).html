@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Ada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme ---------- */
+:root{
+  --blush:#fff0f5; --pink:#ffd1e1; --pink-2:#ffb0cb; --rose:#e8588a; --berry:#8a2b52; --ink:#5a2a3d;
+  --script:'Dancing Script',cursive; --body:'Quicksand',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);min-height:100vh;
+  background:linear-gradient(160deg,#fff5f8 0%,#ffe0ec 55%,#ffd1e1 100%) fixed;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- Floating hearts ---------- */
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.heart{position:absolute;bottom:-40px;color:var(--pink-2);opacity:.55;animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+/* ---------- Lock screen ---------- */
+#lock{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .8s}
+#lock.fade{opacity:0}
+.lock-card{background:#fff;border-radius:28px;padding:36px 28px;width:100%;max-width:380px;text-align:center;
+  box-shadow:0 18px 50px rgba(232,88,138,.25);border:2px solid var(--pink)}
+.lock-card .big{font-size:3rem;animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.lock-card h1{font-family:var(--script);font-size:2.4rem;color:var(--rose);margin:6px 0}
+.lock-card p{margin-bottom:18px;font-weight:500}
+.lock-card input{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--pink);font:inherit;font-size:1rem;
+  text-align:center;background:var(--blush);color:var(--ink)}
+.btn{background:var(--rose);color:#fff;padding:13px 26px;border-radius:999px;font-weight:600;font-size:1rem;
+  transition:transform .2s,background .2s;box-shadow:0 6px 16px rgba(232,88,138,.35)}
+.btn:hover{background:#d44579;transform:translateY(-2px)}
+#unlockBtn{margin-top:14px;width:100%}
+#err{color:#c2285f;font-weight:600;min-height:1.4em;margin-top:12px;font-size:.95rem}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- Main + nav ---------- */
+#main{position:relative;z-index:2;opacity:0;transition:opacity .9s}
+#main.show{opacity:1}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:8px;padding:12px 10px;
+  background:rgba(255,245,248,.85);backdrop-filter:blur(8px);border-bottom:2px solid var(--pink)}
+nav button{background:transparent;color:var(--berry);padding:9px 18px;border-radius:999px;font-weight:600;font-size:1rem;transition:background .2s}
+nav button:hover{background:var(--pink)}
+nav button.active{background:var(--rose);color:#fff}
+.page{display:none;max-width:900px;margin:0 auto;padding:30px 16px 60px;animation:pageIn .6s}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+h2.title{font-family:var(--script);font-size:2.6rem;color:var(--rose);text-align:center;margin-bottom:22px}
+
+/* ---------- Letter ---------- */
+.letter{background:#fffdf7;max-width:640px;margin:0 auto;padding:36px 30px;border-radius:6px;position:relative;
+  box-shadow:0 14px 36px rgba(138,43,82,.18);transform:rotate(-.6deg);
+  background-image:repeating-linear-gradient(transparent 0 31px,#f6d3df 31px 32px);line-height:32px}
+.letter::before{content:"";position:absolute;inset:8px;border:2px dashed var(--pink-2);border-radius:4px;pointer-events:none}
+#letterText{white-space:pre-wrap;tab-size:2;font-size:1.05rem;position:relative}
+.letter .sign{font-family:var(--script);font-size:1.8rem;color:var(--rose);text-align:right;margin-top:10px}
+
+/* ---------- Music ---------- */
+.player{background:#fff;max-width:420px;margin:0 auto;padding:26px 22px;border-radius:28px;text-align:center;
+  box-shadow:0 16px 40px rgba(232,88,138,.22);border:2px solid var(--pink)}
+.deck{position:relative;width:100%;max-width:300px;aspect-ratio:1;margin:0 auto 18px}
+.cover{position:absolute;left:0;top:0;width:78%;aspect-ratio:1;object-fit:cover;border-radius:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:2}
+.vinyl{position:absolute;right:0;bottom:0;width:80%;aspect-ratio:1;border-radius:50%;z-index:1;
+  background:radial-gradient(circle,#e8588a 0 17%,#222 18% 30%,#111 31% 33%,#222 34% 45%,#111 46% 48%,#222 49% 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.3);animation:spin 5s linear infinite;animation-play-state:paused}
+.vinyl::after{content:"";position:absolute;left:50%;top:50%;width:6%;height:6%;background:#fff0f5;border-radius:50%;transform:translate(-50%,-50%)}
+.vinyl.spinning{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-title{font-family:var(--script);font-size:2rem;color:var(--berry)}
+.song-artist{font-size:.95rem;margin-bottom:14px}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+#playBtn{width:62px;height:62px;border-radius:50%;background:var(--rose);color:#fff;font-size:1.5rem;box-shadow:0 6px 16px rgba(232,88,138,.4)}
+.time{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--rose);height:6px}
+.vol{display:flex;align-items:center;gap:10px;margin-top:14px}
+
+/* ---------- Gallery ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.polaroid{background:#fff;padding:9px 9px 30px;box-shadow:0 8px 20px rgba(138,43,82,.2);cursor:pointer;
+  transition:transform .3s;border-radius:3px;transform:rotate(var(--r))}
+.polaroid:nth-child(3n+1){--r:-2.5deg}.polaroid:nth-child(3n+2){--r:1.8deg}.polaroid:nth-child(3n){--r:-1deg}
+.polaroid:hover{transform:rotate(0) scale(1.06);z-index:3}
+.polaroid .ph{aspect-ratio:1;overflow:hidden;background:var(--pink)}
+.polaroid img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+.polaroid:hover img{transform:scale(1.12)}
+#lightbox{position:fixed;inset:0;z-index:20;background:rgba(60,20,40,.88);display:flex;align-items:center;justify-content:center}
+#lightbox img{max-width:88vw;max-height:84vh;border:8px solid #fff;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-btn{position:absolute;background:rgba(255,255,255,.9);color:var(--rose);width:46px;height:46px;border-radius:50%;font-size:1.4rem}
+#lbClose{top:16px;right:16px}#lbPrev{left:10px;top:50%}#lbNext{right:10px;top:50%}
+#lbCount{position:absolute;bottom:16px;color:#fff;font-weight:600}
+
+/* ---------- Quotes ---------- */
+.quote-card{max-width:600px;min-height:240px;margin:0 auto;background:#fff;border-radius:28px;padding:44px 30px;text-align:center;
+  display:flex;align-items:center;justify-content:center;position:relative;border:2px solid var(--pink);
+  box-shadow:0 16px 40px rgba(232,88,138,.2)}
+.quote-card::before,.quote-card::after{position:absolute;font-family:var(--script);font-size:4.5rem;color:var(--pink-2);line-height:1}
+.quote-card::before{content:"\201C";top:6px;left:18px}.quote-card::after{content:"\201D";bottom:-18px;right:18px}
+#quoteText{font-family:var(--script);font-size:1.9rem;line-height:1.35;color:var(--berry);transition:opacity .35s}
+#quoteText.out{opacity:0}
+.q-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px}
+#qCount{font-weight:600}
+
+@media (max-width:520px){
+  nav button{padding:8px 12px;font-size:.92rem}
+  .letter{padding:28px 20px}
+  h2.title{font-size:2.2rem}
+  #quoteText{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){.heart,.lock-card .big{animation:none}.page{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<!-- ========== LOCK SCREEN ========== -->
+<div id="lock">
+  <div class="lock-card" id="lockCard">
+    <div class="big">💗</div>
+    <h1>For Ada</h1>
+    <p>Enter our secret password</p>
+    <input id="pw" type="password" placeholder="Password" autocomplete="off" aria-label="Password">
+    <button class="btn" id="unlockBtn">Unlock</button>
+    <div id="err" role="alert"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SITE ========== -->
+<div id="main" class="hidden">
+  <nav>
+    <button data-page="letter" class="active">Letter</button>
+    <button data-page="music">Music</button>
+    <button data-page="gallery">Gallery</button>
+    <button data-page="quotes">Quotes</button>
+  </nav>
+
+  <section id="letter" class="page active">
+    <h2 class="title">A Letter For You</h2>
+    <div class="letter"><div id="letterText"></div></div>
+  </section>
+
+  <section id="music" class="page">
+    <h2 class="title">Our Song</h2>
+    <div class="player">
+      <div class="deck">
+        <img class="cover" id="cover" alt="Album cover">
+        <div class="vinyl" id="vinyl"></div>
+      </div>
+      <div class="song-title" id="songTitle"></div>
+      <div class="song-artist" id="songArtist"></div>
+      <div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Progress">
+      <div class="controls"><button id="playBtn" aria-label="Play">▶</button></div>
+      <div class="vol">🔈<input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">🔊</div>
+      <audio id="audio" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <section id="gallery" class="page">
+    <h2 class="title">Our Memories</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="quotes" class="page">
+    <h2 class="title">Words For Us</h2>
+    <div class="quote-card"><p id="quoteText"></p></div>
+    <div class="q-nav">
+      <button class="btn" id="qPrev">Previous</button>
+      <span id="qCount"></span>
+      <button class="btn" id="qNext">Next</button>
+    </div>
+  </section>
+</div>
+
+<!-- ========== LIGHTBOX ========== -->
+<div id="lightbox" class="hidden">
+  <button class="lb-btn" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn" id="lbNext" aria-label="Next photo">›</button>
+  <div id="lbCount"></div>
+</div>
+
+<script>
+/* =====================================================
+   EDIT HERE: all your content lives in this block
+   ===================================================== */
+const PASSWORD   = "ForeverM&A";
+const SONG_FILE  = "song.mp3";
+const COVER_FILE = "cover.jpg";
+const SONG_TITLE = "Soulmate";
+const SONG_ARTIST = "Chanin";
+
+// Add / remove photo paths freely (10–30 photos work best)
+const galleryPhotos = [
+  "photos/1.jpeg","photos/2.jpeg","photos/3.jpeg","photos/4.jpeg",
+  "photos/5.jpeg","photos/6.jpeg","photos/7.jpeg","photos/8.jpeg",
+  "photos/9.jpeg","photos/10.jpeg","photos/11.jpeg","photos/12.jpeg",
+  "photos/13.jpeg","photos/14.jpeg","photos/15.jpeg","photos/16.jpeg",
+"photos/17.jpeg","photos/18.jpeg","photos/19.jpeg","photos/20.jpeg",
+"photos/21.jpeg","photos/22.jpeg","photos/23.jpeg","photos/24.jpeg",
+"photos/25.jpeg","photos/26.jpeg","photos/27.jpeg","photos/28.jpeg",
+"photos/29.jpeg","photos/30.jpeg"
+];
+
+// One quote per line, keep the quotes and commas
+const quotes = [
+  "Mamacita seniorita cochita chikita bonita aphrodita",
+  "Benigger",
+  "I love your armpits",
+  "My sweet little pancake",
+  "I will suck your cock so hard",
+  "Happy wife, happy life",
+  "To love and be loved is to feel the sun from both sides.",
+  "My sunshine",
+  "Being deeply loved by someone gives you strength, while loving someone deeply gives you courage.",
+  "You know you're in love when you can't fall asleep because reality is finally better than your dreams.",
+  "Mi Cielo",
+  "To love is to burn, to be on fire.",
+  "We are shaped and fashioned by what we love.",
+  "My spicy latina",
+  "Love is when the other person's happiness is more important than your own.",
+  "Doubt thou the stars are fire; doubt that the sun doth move; doubt truth to be a liar; but never doubt I love.",
+  "I love you without knowing how, or when, or from where. I love you simply, without problems or pride.",
+  "Draga mea",
+  "I love how your tongue feels",
+  "My pretty menace",
+  "I miss your touch",
+  "I desire you",
+  "My vampire wifey",
+  "Can I suck your tongue?",
+  "I think footjobs were created because a woman was to lazy, and her man still wanted sex",
+  "Love is that condition in which the happiness of another person is essential to your own.",
+  "I will never abandon you",
+  "The real lover is the man who can thrill you by kissing your forehead or smiling into your eyes or just staring into space.",
+  "Mark, unde imi e geaca (Average trip to Oradea)",
+  "There is always some madness in love. But there is also always some reason in madness.",
+  "Only we heard the music, when we danced in the rain",
+  "You are my precious princess",
+  "At the touch of love everyone becomes a poet.",
+  "Soul meets soul on lovers' lips.",
+  "There's only one thing I want, and that is your love, forever",
+  "You are my sun, my moon, and all my stars."
+];
+
+// The letter, pasted from Dear_Ada.txt (line breaks are preserved)
+const letter = `Dear Ada,
+	I love you very much! And I was thinking a lot on how could I surprise you for our 2 year anniversary, so I thought that I will do what I'm best at. Use programing and make a site where I can put our memories, song and Quotes we can relate to/ have said in the past. You are the most wonderful woman in the world and I'll do my best to always give you things that carry a lot of meaning and that remind you of us whether you are happy or sad. I want you to always wear a smile and to relax, but life has both treated us with a lot of unkind comments and stupendous amount of work. So today, I think you should leave your worries at the door, and place tomorrow on the porch because I have a feeling that your shoes have been on for too long. So shake them off, and while you're at it take off the rest of the day too. It's not an original saying, but it instantly reminded me of you, specifically what we both forget to do. I adore you and these 2 years have been the most beautiful 2 years of my life. Through the ups and downs, through the fights and calms, through everything we got to here and I'm happy with everything we achieved. 63,072,000 seconds, 1,051,200 minutes, 17,520 hours, 730 days, 104 weeks (and 2 days), 24 months. Wow, when I look at it like this it makes me tear up from happiness. It is said that it takes 10000 hours to master something, but I stil feel that I want to know you better, but I will always get back to the basics( flowers, morning coffee, food, kisses before leaving, letters, and no reason gifts). I will never abandon you, and I want to spend the rest of my life with you. You have made me numerous times cry of happiness and you were there for me at my lowest points. I can't express how proud I am of you. I am proud of every night you stayed up learning, instead of resting. I am proud of you for every gym session you poured your heart out because I would have told you that you can handle 2 more. I'm proud of you for standing up for yourself when I'm not there. I'm proud of you for becoming more feminine since we got together. I'm proud of you for letting me take care of you. I'm proud of you for communicating with me every time. I'm proud of you for being a wonderful, sexy, inteligent, hardworking, caring, loving wife. I have planned the day we will get married and I'm so excitedd for you to live my biggest dream yet. I can't wait to go to places and show off my ring to people and telling them the many memories we built. And even from far away how many stories we created together. This is just a short letter that will introduce you into my actual bigger gift. Take care of yourself until you receive what you deserve with every ounce of my being(not in a villan way). Love you babi girl`;
+
+/* =====================================================
+   CODE: no need to edit below
+   ===================================================== */
+const $ = id => document.getElementById(id);
+
+/* ----- Floating hearts ----- */
+(function(){
+  const box = $("hearts");
+  for(let i=0;i<20;i++){
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = i%3===0 ? "♡" : "♥";
+    h.style.left = Math.random()*100 + "%";
+    h.style.fontSize = (14 + Math.random()*26) + "px";
+    h.style.animationDuration = (12 + Math.random()*14) + "s";
+    h.style.animationDelay = (-Math.random()*20) + "s";
+    box.appendChild(h);
+  }
+})();
+
+/* ----- Lock screen ----- */
+function tryUnlock(){
+  if($("pw").value === PASSWORD){
+    $("lock").classList.add("fade");
+    $("main").classList.remove("hidden");
+    setTimeout(()=>{ $("lock").classList.add("hidden"); $("main").classList.add("show"); }, 50);
+  } else {
+    $("err").textContent = "Oops, that's not it. Try again, my love 💕";
+    $("lockCard").classList.remove("shake"); void $("lockCard").offsetWidth; $("lockCard").classList.add("shake");
+    $("pw").select();
+  }
+}
+$("unlockBtn").onclick = tryUnlock;
+$("pw").addEventListener("keydown", e => { if(e.key==="Enter") tryUnlock(); });
+
+/* ----- Tabs ----- */
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b===btn));
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id===btn.dataset.page));
+    window.scrollTo({top:0});
+  };
+});
+
+/* ----- Letter ----- */
+$("letterText").textContent = letter;
+
+/* ----- Music ----- */
+const audio = $("audio");
+audio.src = SONG_FILE; $("cover").src = COVER_FILE;
+$("songTitle").textContent = SONG_TITLE; $("songArtist").textContent = SONG_ARTIST;
+audio.volume = $("vol").value;
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+function setPlaying(on){
+  $("vinyl").classList.toggle("spinning", on);
+  $("playBtn").textContent = on ? "❚❚" : "▶";
+  $("playBtn").setAttribute("aria-label", on ? "Pause" : "Play");
+}
+$("playBtn").onclick = ()=> audio.paused ? audio.play() : audio.pause();
+audio.addEventListener("play", ()=>setPlaying(true));
+audio.addEventListener("pause", ()=>setPlaying(false));
+audio.addEventListener("ended", ()=>setPlaying(false));
+audio.addEventListener("loadedmetadata", ()=> $("dur").textContent = fmt(audio.duration));
+audio.addEventListener("timeupdate", ()=>{
+  $("cur").textContent = fmt(audio.currentTime);
+  if(audio.duration) $("seek").value = audio.currentTime / audio.duration * 100;
+});
+$("seek").oninput = e => { if(audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+$("vol").oninput = e => audio.volume = e.target.value;
+
+/* ----- Gallery + lightbox ----- */
+let lbIndex = 0;
+galleryPhotos.forEach((src,i)=>{
+  const fig = document.createElement("div");
+  fig.className = "polaroid";
+  fig.innerHTML = '<div class="ph"><img loading="lazy" alt="Our memory ' + (i+1) + '"></div>';
+  const img = fig.querySelector("img");
+  img.src = src;
+  img.onerror = ()=> fig.remove();            // hides a photo whose file is missing
+  fig.onclick = ()=> openLb(i);
+  $("grid").appendChild(fig);
+});
+function showLb(i){
+  lbIndex = (i + galleryPhotos.length) % galleryPhotos.length;
+  $("lbImg").src = galleryPhotos[lbIndex];
+  $("lbCount").textContent = (lbIndex+1) + " / " + galleryPhotos.length;
+}
+function openLb(i){ showLb(i); $("lightbox").classList.remove("hidden"); }
+function closeLb(){ $("lightbox").classList.add("hidden"); }
+$("lbClose").onclick = closeLb;
+$("lbPrev").onclick = ()=> showLb(lbIndex-1);
+$("lbNext").onclick = ()=> showLb(lbIndex+1);
+$("lightbox").onclick = e => { if(e.target.id==="lightbox") closeLb(); };
+document.addEventListener("keydown", e=>{
+  if($("lightbox").classList.contains("hidden")) return;
+  if(e.key==="Escape") closeLb();
+  if(e.key==="ArrowLeft") showLb(lbIndex-1);
+  if(e.key==="ArrowRight") showLb(lbIndex+1);
+});
+
+/* ----- Quotes ----- */
+let qi = 0;
+function showQuote(i){
+  qi = (i + quotes.length) % quotes.length;
+  const el = $("quoteText");
+  el.classList.add("out");
+  setTimeout(()=>{
+    el.textContent = quotes[qi];
+    $("qCount").textContent = (qi+1) + " / " + quotes.length;
+    el.classList.remove("out");
+  }, 350);
+}
+$("qPrev").onclick = ()=> showQuote(qi-1);
+$("qNext").onclick = ()=> showQuote(qi+1);
+$("quoteText").textContent = quotes[0];
+$("qCount").textContent = "1 / " + quotes.length;
+</script>
+</body>
+</html>
